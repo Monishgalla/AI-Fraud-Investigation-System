@@ -1,0 +1,12 @@
+venv/
+.venv/
+__pycache__/
+*.pyc
+*.dll
+*.pyd
+*.so
+*.h5
+*.pt
+*.pkl
+*.db
+*.log

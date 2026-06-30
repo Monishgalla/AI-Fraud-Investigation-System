@@ -1,0 +1,27 @@
+import streamlit as st
+import pandas as pd
+from sqlalchemy import create_engine
+
+# PostgreSQL connection
+engine = create_engine(
+    "postgresql://postgres:password@localhost:5432/fraud_db"
+)
+
+# Dashboard title
+st.title("🚨 Fraud Analyst Dashboard")
+
+st.subheader("Live Fraud Transactions")
+
+# Query fraud transactions only
+query = """
+SELECT *
+FROM transactions
+WHERE is_fraud = 1
+ORDER BY created_at DESC
+"""
+
+# Read data from PostgreSQL
+df = pd.read_sql(query, engine)
+
+# Show fraud transactions
+st.dataframe(df)
